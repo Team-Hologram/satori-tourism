@@ -6,7 +6,7 @@ import { Mail } from 'lucide-react';
 export default function Newsletter() {
   const [email, setEmail] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: { preventDefault: () => void; }) => {
     e.preventDefault();
     alert('Thank you for subscribing!');
     setEmail('');

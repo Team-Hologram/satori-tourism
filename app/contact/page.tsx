@@ -13,7 +13,7 @@ export default function ContactPage() {
     message: ''
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: { preventDefault: () => void; }) => {
     e.preventDefault();
     alert('Thank you for your message! We will get back to you soon. (This is a demo)');
     setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
@@ -191,7 +191,7 @@ export default function ContactPage() {
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
-                allowFullScreen=""
+                allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               ></iframe>

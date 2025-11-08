@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect , useState } from 'react';
 import RoomCard from '@/components/RoomCard';
 import { rooms } from '@/data/sampleData';
 import { SlidersHorizontal } from 'lucide-react';
@@ -46,13 +46,13 @@ export default function RoomsPage() {
     setFilteredRooms(filtered);
   };
 
-  const handleFilterChange = (key, value) => {
+  const handleFilterChange = (key: string, value: string) => {
     const newFilters = { ...filters, [key]: value };
     setFilters(newFilters);
   };
 
   // Apply filters whenever they change
-  useState(() => {
+  useEffect(() => {
     applyFilters();
   }, [filters]);
 

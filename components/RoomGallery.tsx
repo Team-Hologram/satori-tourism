@@ -1,19 +1,27 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
+import Image, { StaticImageData } from 'next/image';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
-export default function RoomGallery({ images, roomName }) {
-  const [selectedImage, setSelectedImage] = useState(null);
+// 1️⃣ Define props type
+interface RoomGalleryProps {
+  images: (string | StaticImageData)[];
+  roomName: string;
+}
+
+export default function RoomGallery({ images, roomName }: RoomGalleryProps) {
+  const [selectedImage, setSelectedImage] = useState<string | StaticImageData | null>(null);
 
   const handleNext = () => {
+    if (!selectedImage) return;
     const currentIndex = images.indexOf(selectedImage);
     const nextIndex = (currentIndex + 1) % images.length;
     setSelectedImage(images[nextIndex]);
   };
 
   const handlePrev = () => {
+    if (!selectedImage) return;
     const currentIndex = images.indexOf(selectedImage);
     const prevIndex = (currentIndex - 1 + images.length) % images.length;
     setSelectedImage(images[prevIndex]);
@@ -21,6 +29,7 @@ export default function RoomGallery({ images, roomName }) {
 
   return (
     <>
+      {/* Thumbnail grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {images.map((image, index) => (
           <div

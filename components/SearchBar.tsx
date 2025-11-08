@@ -12,7 +12,7 @@ export default function SearchBar() {
     guests: 2,
   });
 
-  const handleSearch = (e) => {
+  const handleSearch = (e: { preventDefault: () => void; }) => {
     e.preventDefault();
     router.push('/rooms');
   };
